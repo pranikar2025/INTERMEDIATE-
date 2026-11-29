@@ -4,4 +4,4 @@ function Availability() {
      );
 }
 
-export default Availability;
+export default  Availability;

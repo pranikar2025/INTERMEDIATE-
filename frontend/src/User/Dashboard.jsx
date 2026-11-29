@@ -6,19 +6,12 @@ function Dashboard() {
   const username = location.state?.username || "Broker";
 
   return (
-    <div className="min-h-screen bg-slate-100 p-6">
-
+      <div className="min-h-screen bg-slate-100 p-6">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-800">
-          Broker Dashboard
-        </h1>
-
-        <p className="text-gray-500 mt-2">
-          Welcome back, {username}!
-        </p>
-      </div>
-
-      {/* Statistics */}
+      <h1 className="text-3xl font-bold text-slate-800">
+         Broker Dashboard</h1>
+      <p className="text-gray-500 mt-2">
+        Welcome back, {username}!</p></div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
         <div className="bg-white p-6 rounded-xl shadow">
@@ -50,8 +43,6 @@ function Dashboard() {
         </div>
 
       </div>
-
-      {/* Payment Summary */}
       <div className="bg-white rounded-xl shadow mt-8 p-6">
 
         <h2 className="text-xl font-bold text-slate-800 mb-5">
@@ -80,7 +71,6 @@ function Dashboard() {
               ₹5,000
             </h3>
           </div>
-
         </div>
       </div>
 
