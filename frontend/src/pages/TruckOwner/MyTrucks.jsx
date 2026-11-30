@@ -1,4 +1,3 @@
-
 function MyTrucks() {
   return (
     <div>
@@ -9,5 +8,4 @@ function MyTrucks() {
     </div>
   );
 }
-
 export default MyTrucks;

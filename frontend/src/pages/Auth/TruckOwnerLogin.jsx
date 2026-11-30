@@ -7,10 +7,7 @@ import { useNavigate, Link } from "react-router-dom";
 function TruckOwnerLogin() {
   const navigate = useNavigate();
   const {
-    register,
-    handleSubmit,
-    formState: { errors }
-  } = useForm({
+    register,handleSubmit,formState: { errors }} = useForm({
     resolver: zodResolver(truckOwnerLoginSchema)
   });
   const onSubmit = (data) => {
