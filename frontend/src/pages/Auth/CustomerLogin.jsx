@@ -1,9 +1,7 @@
-
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { customerLoginSchema } from "../../components/formschema/registerSchema";
 import { useNavigate, Link } from "react-router-dom";
-
 function CustomerLogin() {
   const navigate = useNavigate();
   const {
