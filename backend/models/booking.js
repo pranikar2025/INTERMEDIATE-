@@ -5,16 +5,14 @@ const bookingSchema = new mongoose.Schema({
     customerName: {
         type: String,
         required: true
-    },
-    pickupLocation: {
+    }, pickupLocation: {
+        type: String,
+        required: true
+    },deliveryLocation: {
         type: String,
         required: true
     },
-    deliveryLocation: {
-        type: String,
-        required: true
-    },
-    goodsType: {
+     goodsType: {
         type: String,
         required: true
     },
