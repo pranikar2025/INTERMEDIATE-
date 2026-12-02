@@ -6,13 +6,7 @@ const createBooking = async (req, res) => {
             customerName,pickupLocation,deliveryLocation, goodsType, weight
         } = req.body;
 
-        if (
-            !customerName ||
-            !pickupLocation ||
-            !deliveryLocation ||
-            !goodsType ||
-            !weight
-        ) {
+        if (!customerName ||!pickupLocation || !deliveryLocation || !goodsType || !weight ) {
             return res.status(400).json({
                 success: false,
                 message: "All fields are required"
@@ -59,7 +53,4 @@ const getBookings = async (req, res) => {
     }
 };
 
-module.exports = {
-    createBooking,
-    getBookings
-};
+module.exports = { createBooking,  getBookings};

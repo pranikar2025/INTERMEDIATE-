@@ -12,10 +12,7 @@ function BrokerRegister() {
   const [loading, setLoading] = useState(false);
 
   const {
-    register,
-    handleSubmit,
-    formState: { errors }
-  } = useForm({
+    register,handleSubmit,formState: { errors }} = useForm({
     resolver: zodResolver(brokerRegisterSchema)
   });
 
@@ -40,20 +37,16 @@ function BrokerRegister() {
           })
         }
       );
-
       const result = await response.json();
-
       if (!response.ok) {
         setMessage(result.message || "Registration failed");
         return;
       }
-
       navigate("/broker-login", {
         state: {
           message: "Registration successful. Please login."
         }
       });
-
     } catch (error) {
       console.log("Registration Error:", error);
       setMessage("Unable to connect to the server");
@@ -61,11 +54,9 @@ function BrokerRegister() {
       setLoading(false);
     }
   };
-
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center items-center p-4">
-      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-
+    <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
         <h2 className="text-2xl font-bold text-blue-700 text-center mb-2">
           Broker Registration
         </h2>

@@ -17,9 +17,7 @@ function Dashboard() {
     <div>
       <h2>Dashboard Booking Management</h2>
       <p>Welcome to LaneLedger Dashboard Booking Management Page.</p>
-
       <h3>Customer Bookings</h3>
-
       {bookings.map((booking) => (
         <div key={booking._id}>
           <p>Customer: {booking.customerName}</p>
@@ -34,5 +32,4 @@ function Dashboard() {
     </div>
   );
 }
-
 export default Dashboard;

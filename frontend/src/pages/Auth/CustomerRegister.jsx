@@ -11,10 +11,8 @@ function CustomerRegister() {
   const [loading, setLoading] = useState(false);
 
   const {
-    register,
-    handleSubmit,
-    formState: { errors }
-  } = useForm({
+    register, handleSubmit,
+    formState: { errors } } = useForm({
     resolver: zodResolver(customerRegisterSchema)
   });
 

@@ -13,14 +13,9 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-
-// Connect MongoDB
 connectDB();
-
-// User routes
 app.use("/api/users", userRoutes);
 
-// Booking routes
 app.use("/api/bookings", bookingRoutes);
 
 app.get("/", (req, res) => {

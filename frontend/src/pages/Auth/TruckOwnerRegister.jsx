@@ -11,13 +11,9 @@ function TruckOwnerRegister() {
   const [loading, setLoading] = useState(false);
 
   const {
-    register,
-    handleSubmit,
-    formState: { errors }
-  } = useForm({
+    register, handleSubmit,  formState: { errors }} = useForm({
     resolver: zodResolver(truckOwnerRegisterSchema)
   });
-
   const onSubmit = async (data) => {
     try {
       setLoading(true);
@@ -39,14 +35,11 @@ function TruckOwnerRegister() {
           })
         }
       );
-
       const result = await response.json();
-
       if (!response.ok) {
         setMessage(result.message || "Registration failed");
         return;
       }
-
       navigate("/truckowner-login", {
         state: {
           message: "Registration successful. Please login."

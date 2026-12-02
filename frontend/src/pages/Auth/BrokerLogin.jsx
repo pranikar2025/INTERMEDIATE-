@@ -59,24 +59,22 @@ function BrokerLogin() {
 
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center items-center p-4">
-      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+    <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
 
-        <h2 className="text-2xl font-bold text-blue-700 text-center mb-2">
+    <h2 className="text-2xl font-bold text-blue-700 text-center mb-2">
           Broker Login
-        </h2>
+    </h2>
 
-        <p className="text-gray-600 text-center mb-6">
+    <p className="text-gray-600 text-center mb-6">
           Login to your LaneLedger account
-        </p>
-
-        {message && (
+    </p>
+    {message && (
           <p className="text-red-500 text-center mb-4">
             {message}
           </p>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)}>
-
+    <form onSubmit={handleSubmit(onSubmit)}>
           <div className="mb-4">
             <label className="block mb-2 font-medium">
               Email
@@ -95,9 +93,9 @@ function BrokerLogin() {
           </div>
 
           <div className="mb-4">
-            <label className="block mb-2 font-medium">
+          <label className="block mb-2 font-medium">
               Password
-            </label>
+          </label>
 
             <input
               type="password"
@@ -128,11 +126,11 @@ function BrokerLogin() {
           </Link>
         </p>
 
-        <div className="text-center mt-4">
+          <div className="text-center mt-4">
           <Link to="/" className="text-gray-500 hover:text-blue-600">
             Back to Home
           </Link>
-        </div>
+          </div>
 
       </div>
     </div>

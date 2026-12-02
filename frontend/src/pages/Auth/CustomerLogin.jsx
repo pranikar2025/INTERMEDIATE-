@@ -12,10 +12,7 @@ function CustomerLogin() {
   const [loading, setLoading] = useState(false);
 
   const {
-    register,
-    handleSubmit,
-    formState: { errors }
-  } = useForm({
+    register,handleSubmit, formState: { errors } } = useForm({
     resolver: zodResolver(customerLoginSchema)
   });
 
@@ -61,59 +58,48 @@ function CustomerLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex justify-center items-center p-4">
+      <div className="min-h-screen bg-gray-100 flex justify-center items-center p-4">
       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
 
-        <h2 className="text-2xl font-bold text-blue-700 text-center mb-2">
+      <h2 className="text-2xl font-bold text-blue-700 text-center mb-2">
           Customer Login
-        </h2>
-
+      </h2>
         <p className="text-gray-600 text-center mb-6">
           Welcome to LaneLedger Customer Panel.
         </p>
-
         {message && (
           <p className="text-red-500 text-center mb-4">
             {message}
           </p>
         )}
-
         <form onSubmit={handleSubmit(onSubmit)}>
-
           <div className="mb-4">
             <label className="block mb-2 font-medium">
               Email
             </label>
-
             <input
               type="email"
               {...register("email")}
               placeholder="Enter your email"
               className="w-full border border-gray-300 p-2 rounded"
             />
-
             <p className="text-red-500 text-sm mt-1">
               {errors.email?.message}
             </p>
           </div>
-
           <div className="mb-4">
             <label className="block mb-2 font-medium">
               Password
             </label>
-
             <input
               type="password"
               {...register("password")}
               placeholder="Enter password"
-              className="w-full border border-gray-300 p-2 rounded"
-            />
-
+              className="w-full border border-gray-300 p-2 rounded"/>
             <p className="text-red-500 text-sm mt-1">
               {errors.password?.message}
             </p>
           </div>
-
           <button
             type="submit"
             disabled={loading}
@@ -121,20 +107,16 @@ function CustomerLogin() {
           >
             {loading ? "Logging in..." : "Login"}
           </button>
-
         </form>
-
         <p className="text-center mt-5 text-gray-600">
           Don't have an account?{" "}
           <Link to="/customer-register" className="text-blue-600">
             Register
           </Link>
         </p>
-
       </div>
     </div>
   );
 }
-
 export default CustomerLogin;
 
