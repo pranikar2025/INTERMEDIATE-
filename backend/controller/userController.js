@@ -3,7 +3,7 @@ const User = require("../models/user");
 const bcrypt = require("bcrypt");
 const JWT = require("jsonwebtoken");
 
-const registerUser = async (req, res) => {
+const registerUser = async (req, res,next) => {
     try {
         const { name, email, phone, password, role } = req.body;
 
@@ -54,19 +54,7 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.log("Registration Error:", error);
-
-        if (error.code === 11000) {
-            return res.status(409).json({
-                success: false,
-                message: "Email already exists"
-            });
-        }
-
-        return res.status(500).json({
-            success: false,
-            message: "Registration failed"
-        });
+        next(error);
     }
 };
 
@@ -143,14 +131,10 @@ const getusers = async (req, res) => {
             data: users
         });
 
-    } catch (error) {
-        console.log("Get Users Error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Failed to fetch users"
-        });
-    }
+    } 
+    catch (error) {
+    next(error);
+}
 };
 module.exports = {
     registerUser,
