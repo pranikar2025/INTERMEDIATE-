@@ -1,36 +1,28 @@
 
-require("dotenv").config();
-
 const express = require("express");
-const app = express();
+const cors = require("cors");
+const dotenv = require("dotenv");
+
+dotenv.config();
 
 const connectDB = require("./config/db");
 const userRoutes = require("./Routes/userRoutes");
+const bookingRoutes = require("./Routes/bookingRoutes");
 
-const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware");
+const app = express();
+app.use(cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 app.use(express.json());
+connectDB();
 app.use("/api/users", userRoutes);
-app.use((req, res, next) => {
-    const error = new Error("Route Not Found");
-    error.statusCode = 404;
-    next(error);
+app.use("/api/bookings", bookingRoutes);
+app.get("/", (req, res) => {
+    res.send("HaulSync Backend is Running");
 });
-app.use(errorhandlingmiddleware);
-const PORT = process.env.PORT || 5001;
-
-const startServer = async () => {
-    try {
-        await connectDB();
-
-        app.listen(PORT, () => {
-            console.log(`Server is running on port ${PORT}`);
-        });
-
-    } catch (error) {
-        console.log("Server startup failed:", error.message);
-        process.exit(1);
-    }
-};
-
-startServer();
-
+const PORT = 5001;
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
