@@ -1,143 +1,190 @@
-
 const User = require("../models/user");
-const bcrypt = require("bcrypt");
-const JWT = require("jsonwebtoken");
-
-const registerUser = async (req, res,next) => {
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const registerUser = async (req, res) => {
     try {
         const { name, email, phone, password, role } = req.body;
-
         if (!name || !email || !phone || !password || !role) {
             return res.status(400).json({
                 success: false,
-                message: "All fields are required"
-            });
+                message: "All fields are required" });
         }
-
         if (!["broker", "customer", "truckowner"].includes(role)) {
             return res.status(400).json({
                 success: false,
-                message: "Invalid user role"
-            });
+                message: "Invalid user role" });
         }
-
         const existingUser = await User.findOne({ email });
-
         if (existingUser) {
             return res.status(409).json({
                 success: false,
-                message: "User already exists"
-            });
+                message: "User already exists"});
         }
-
         const hashedPassword = await bcrypt.hash(password, 10);
-
-        const data = new User({
+        const newUser = await User.create({
             name,
             email,
             phone,
             password: hashedPassword,
             role
         });
-
-        await data.save();
-
-        return res.status(201).json({
+        res.status(201).json({
             success: true,
             message: "Registration successful",
             data: {
-                name: data.name,
-                email: data.email,
-                phone: data.phone,
-                role: data.role
+                id: newUser._id,
+                name: newUser.name,
+                email: newUser.email,
+                phone: newUser.phone,
+                role: newUser.role
             }
         });
-
     } catch (error) {
-        next(error);
+        console.log("Registration Error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Registration failed"
+        });
     }
 };
-
 const loginUser = async (req, res) => {
     try {
         const { email, password, role } = req.body;
-
         if (!email || !password || !role) {
             return res.status(400).json({
                 success: false,
                 message: "Email, password and role are required"
             });
         }
-
-        const existingUser = await User.findOne({ email, role });
-
-        if (!existingUser) {
+        const user = await User.findOne({ email, role });
+        if (!user) {
             return res.status(404).json({
                 success: false,
                 message: "User not found"
             });
         }
-
-        const validPassword = await bcrypt.compare(
+        const isMatch = await bcrypt.compare(
             password,
-            existingUser.password
+            user.password
         );
-
-        if (!validPassword) {
+        if (!isMatch) {
             return res.status(401).json({
                 success: false,
-                message: "Incorrect password"
+                message: "Invalid password"
             });
         }
-        const token = JWT.sign(
+        const token = jwt.sign(
             {
-                id: existingUser._id,
-                role: existingUser.role
+                id: user._id,
+                role: user.role
             },
             process.env.JWT_SECRET,
             {
-                expiresIn: process.env.JWT_EXPIRES
+                expiresIn: process.env.JWT_EXPIRES || "1d"
             }
         );
-        return res.status(200).json({
+        res.status(200).json({
             success: true,
             message: "Login successful",
             token: token,
             data: {
-                name: existingUser.name,
-                email: existingUser.email,
-                phone: existingUser.phone,
-                role: existingUser.role
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                phone: user.phone,
+                role: user.role
             }
         });
-
     } catch (error) {
         console.log("Login Error:", error);
-
-        return res.status(500).json({
+        res.status(500).json({
             success: false,
-            message: "Login failed"
-        });
-    }
+            message: "Login failed"}); }
 };
-
 const getusers = async (req, res) => {
     try {
         const users = await User.find().select("-password");
-
-        return res.status(200).json({
+        res.status(200).json({
             success: true,
-            message: "Data fetched successfully",
+            message: "Users fetched successfully",
             data: users
         });
+    } catch (error) {
+        console.log("Get Users Error:", error);
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch users"
+        });
+    }
+};
+const getuserbyId = async (req, res) => {
+    try {
+        const userdata = await User.findById(req.user.id)
+            .select("-password");
+        if (!userdata) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+        res.status(200).json({
+            success: true,
+            message: "User data fetched successfully",
+            data: userdata });
+    } catch (error) {
+        console.log("Get User Error:", error);
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch user"
+        });
+    }
+};
+const updateuserprofile = async (req, res) => {
+    try {
+        const { name, email, phone } = req.body;
+        const update = {};
+        if (name !== undefined) update.name = name;
+        if (email !== undefined) update.email = email;
+        if (phone !== undefined) update.phone = phone;
+        if (Object.keys(update).length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "No new data provided for update"
+            });
+        }
+        const updateduser = await User.findByIdAndUpdate(
+            req.user.id,
+            update,
+            {
+                new: true,
+                runValidators: true
+            }
+        ).select("-password");
+        if (!updateduser) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+        res.status(200).json({
+            success: true,
+            message: "Profile updated successfully",
+            data: updateduser
+        });
+    } catch (error) {
+        console.log("Update Profile Error:", error);
 
-    } 
-    catch (error) {
-    next(error);
-}
+        if (error.code === 11000) {
+            return res.status(409).json({
+                success: false,
+                message: "Email already exists"
+            });
+        }
+        res.status(500).json({
+            success: false,
+            message: "Profile update failed"
+        });
+    }
 };
-module.exports = {
-    registerUser,
-    loginUser,
-    getusers
-};
+module.exports = {registerUser, loginUser,getusers,getuserbyId,updateuserprofile};
