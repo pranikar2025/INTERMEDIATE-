@@ -5,7 +5,7 @@ function Dashboard() {
   const [bookings, setBookings] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5001/api/bookings/all")
+    fetch("https://intermediate-6ft8-4hxhkhzpl-pranika1.vercel.app//api/bookings/all")
       .then((res) => res.json())
       .then((data) => {
         setBookings(data.data);

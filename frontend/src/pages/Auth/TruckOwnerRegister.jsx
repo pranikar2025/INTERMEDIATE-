@@ -20,7 +20,7 @@ function TruckOwnerRegister() {
       setMessage("");
 
       const response = await fetch(
-        "http://localhost:5001/api/users/register",
+        "https://intermediate-6ft8-4hxhkhzpl-pranika1.vercel.app//api/users/register",
         {
           method: "POST",
           headers: {

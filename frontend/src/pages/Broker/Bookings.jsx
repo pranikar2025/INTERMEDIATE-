@@ -6,7 +6,7 @@ function Bookings() {
         const getdata = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:5001/api/bookings/all"
+                    "https://intermediate-6ft8-4hxhkhzpl-pranika1.vercel.app//api/bookings/all"
                 );
 
                 const result = await response.json();
